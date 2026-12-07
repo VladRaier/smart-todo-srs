@@ -1,0 +1,47 @@
+erDiagram
+    COLLECTION_TYPES ||--o{ ITEMS : contains
+    STATUSES ||--o{ ITEMS : assigns
+    ITEMS ||--o{ ITEM_CATEGORIES : classified_as
+    CATEGORIES ||--o{ ITEM_CATEGORIES : groups
+    ITEMS ||--o| WISHLIST : may_appear_in
+
+    COLLECTION_TYPES {
+        int collection_type_id PK
+        string name UK
+    }
+    STATUSES {
+        int status_id PK
+        string code UK
+        string name UK
+    }
+    ITEMS {
+        int item_id PK
+        string title
+        int collection_type_id FK
+        string author_publisher
+        int release_year
+        string condition
+        int rating
+        string notes
+        int status_id FK
+        string borrowed_to
+        string barcode_isbn UK
+        string cover_image_path
+        datetime created_at
+        datetime updated_at
+    }
+    CATEGORIES {
+        int category_id PK
+        string name UK
+        string description
+    }
+    ITEM_CATEGORIES {
+        int item_id PK, FK
+        int category_id PK, FK
+    }
+    WISHLIST {
+        int item_id PK, FK
+        string priority
+        datetime added_at
+        string note
+    }

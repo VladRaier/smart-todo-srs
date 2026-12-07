@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940">
+<defs><style>
+text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:30px;font-weight:bold}.head{font-size:18px;font-weight:bold;fill:#fff}.field{font-size:15px}.entity rect{rx:12;ry:12;stroke:#334155;stroke-width:2;fill:#f8fafc}.entity .bar{fill:#334155}.rel{stroke:#475569;stroke-width:2.5;fill:none}.card{font-size:14px;fill:#475569}
+</style></defs>
+<rect width="1400" height="940" fill="#ffffff"/>
+<text x="700" y="48" text-anchor="middle" class="title">Smart Collection — ER diagram (3NF)</text>
+<g class="rel">
+<path d="M340 270 L470 270"/><path d="M340 480 L470 480"/>
+<path d="M760 270 L900 270"/><path d="M760 480 L900 480"/>
+<path d="M615 385 L615 480"/>
+<path d="M1040 385 L1040 480"/>
+<path d="M1040 385 L1040 690"/>
+</g>
+<g class="entity" transform="translate(40 180)"><rect width="300" height="190"/><path class="bar" d="M12 0H288Q300 0 300 12V42H0V12Q0 0 12 0Z"/><text x="150" y="28" text-anchor="middle" class="head">collection_types</text><text x="18" y="72" class="field">PK collection_type_id</text><text x="18" y="101" class="field">UQ name</text><text x="18" y="130" class="field">Книги / Винил / Фильмы / Игры</text></g>
+<g class="entity" transform="translate(40 410)"><rect width="300" height="160"/><path class="bar" d="M12 0H288Q300 0 300 12V42H0V12Q0 0 12 0Z"/><text x="150" y="28" text-anchor="middle" class="head">statuses</text><text x="18" y="72" class="field">PK status_id</text><text x="18" y="101" class="field">UQ code, UQ name</text><text x="18" y="130" class="field">4 состояния объекта</text></g>
+<g class="entity" transform="translate(470 180)"><rect width="290" height="350"/><path class="bar" d="M12 0H278Q290 0 290 12V42H0V12Q0 0 12 0Z"/><text x="145" y="28" text-anchor="middle" class="head">items</text><text x="18" y="72" class="field">PK item_id</text><text x="18" y="101" class="field">title</text><text x="18" y="130" class="field">FK collection_type_id</text><text x="18" y="159" class="field">author_publisher</text><text x="18" y="188" class="field">release_year, condition</text><text x="18" y="217" class="field">rating, notes</text><text x="18" y="246" class="field">FK status_id, borrowed_to</text><text x="18" y="275" class="field">barcode_isbn (UQ)</text><text x="18" y="304" class="field">cover_image_path</text><text x="18" y="333" class="field">created_at, updated_at</text></g>
+<g class="entity" transform="translate(900 180)"><rect width="300" height="160"/><path class="bar" d="M12 0H288Q300 0 300 12V42H0V12Q0 0 12 0Z"/><text x="150" y="28" text-anchor="middle" class="head">categories</text><text x="18" y="72" class="field">PK category_id</text><text x="18" y="101" class="field">UQ name</text><text x="18" y="130" class="field">description</text></g>
+<g class="entity" transform="translate(900 450)"><rect width="300" height="140"/><path class="bar" d="M12 0H288Q300 0 300 12V42H0V12Q0 0 12 0Z"/><text x="150" y="28" text-anchor="middle" class="head">item_categories</text><text x="18" y="72" class="field">PK, FK item_id</text><text x="18" y="101" class="field">PK, FK category_id</text></g>
+<g class="entity" transform="translate(900 690)"><rect width="300" height="150"/><path class="bar" d="M12 0H288Q300 0 300 12V42H0V12Q0 0 12 0Z"/><text x="150" y="28" text-anchor="middle" class="head">wishlist</text><text x="18" y="72" class="field">PK, FK item_id</text><text x="18" y="101" class="field">priority, added_at</text><text x="18" y="130" class="field">note</text></g>
+<text x="400" y="255" class="card">1 : N</text><text x="400" y="465" class="card">1 : N</text><text x="800" y="255" class="card">1 : N</text><text x="800" y="465" class="card">1 : N</text><text x="630" y="455" class="card">1 : 0..1</text>
+<text x="700" y="900" text-anchor="middle" class="card">Связь Item ↔ Category реализована через промежуточную таблицу (M:N).</text>
+</svg>
