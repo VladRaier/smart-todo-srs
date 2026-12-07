@@ -1,0 +1,21 @@
+@startuml Wishlist_Sequence
+actor "Пользователь" as User
+participant "Интерфейс" as UI
+participant "Сервис коллекции" as Service
+database "SQLite" as DB
+User -> UI: Выбирает «Добавить в желаемое»
+UI -> Service: addToWishlist(item_id, priority, note)
+activate Service
+Service -> DB: Проверить наличие item_id в items
+DB --> Service: Объект найден / не найден
+alt Объект существует
+ Service -> DB: INSERT INTO wishlist(item_id, priority, note)
+ DB --> Service: Запись создана
+ Service --> UI: Успешное добавление
+ UI --> User: Показывает объект в списке желаемого
+else Объект не найден
+ Service --> UI: Ошибка: объект отсутствует
+ UI --> User: Показывает сообщение
+end
+deactivate Service
+@enduml
