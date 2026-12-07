@@ -1,0 +1,626 @@
+{
+  "info": {
+    "_postman_id": "b8f1f0f0-6a5a-4f58-9a6b-collection-smart",
+    "name": "Smart Collection API",
+    "description": "Учебная mock API-коллекция для лабораторной работы №6. Модель основана на database/schema.sql. В репозитории нет работающего HTTP backend, поэтому запросы предназначены для Postman Mock Server.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Items",
+      "item": [
+        {
+          "name": "Get all items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "items"
+              ]
+            },
+            "description": "Получение списка объектов коллекции."
+          },
+          "response": [
+            {
+              "name": "Get all items — пример ответа",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/items",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "items"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"item_id\": 1,\n      \"title\": \"Dune\",\n      \"collection_type_id\": 1,\n      \"author_publisher\": \"Frank Herbert\",\n      \"release_year\": 1965,\n      \"condition\": \"excellent\",\n      \"rating\": 9,\n      \"notes\": \"First edition\",\n      \"status_id\": 1,\n      \"barcode_isbn\": \"9780441172719\"\n    }\n  ],\n  \"pagination\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Response contains items array\",()=>pm.expect(pm.response.json()).to.have.property(\"items\").that.is.an(\"array\"));",
+                  "pm.test(\"Each item has required fields\",()=>{const a=pm.response.json().items;if(a.length)pm.expect(a[0]).to.have.all.keys(\"item_id\",\"title\",\"collection_type_id\",\"author_publisher\",\"status_id\");});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Neuromancer\",\n  \"collection_type_id\": 1,\n  \"author_publisher\": \"William Gibson\",\n  \"release_year\": 1984,\n  \"condition\": \"good\",\n  \"rating\": 8,\n  \"status_id\": 1,\n  \"notes\": \"Cyberpunk classic\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/items",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "items"
+              ]
+            },
+            "description": "Создание нового элемента."
+          },
+          "response": [
+            {
+              "name": "Create item — пример ответа",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/items",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "items"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"item_id\": 2,\n  \"title\": \"Neuromancer\",\n  \"collection_type_id\": 1,\n  \"author_publisher\": \"William Gibson\",\n  \"release_year\": 1984,\n  \"condition\": \"good\",\n  \"rating\": 8,\n  \"status_id\": 1,\n  \"created_at\": \"2026-12-08T10:00:00Z\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\",()=>pm.response.to.have.status(201));",
+                  "pm.test(\"Created item has numeric id\",()=>pm.expect(pm.response.json().item_id).to.be.a(\"number\"));",
+                  "pm.test(\"Created item title matches request\",()=>pm.expect(pm.response.json().title).to.eql(\"Neuromancer\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 10,\n  \"condition\": \"excellent\",\n  \"notes\": \"Updated notes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/items/{{item_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "items",
+                "{{item_id}}"
+              ]
+            },
+            "description": "Частичное обновление элемента."
+          },
+          "response": [
+            {
+              "name": "Update item — пример ответа",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/items/{{item_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "items",
+                    "{{item_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"item_id\": 1,\n  \"title\": \"Dune\",\n  \"collection_type_id\": 1,\n  \"author_publisher\": \"Frank Herbert\",\n  \"rating\": 10,\n  \"condition\": \"excellent\",\n  \"status_id\": 1,\n  \"updated_at\": \"2026-12-08T10:15:00Z\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Updated item contains new rating\",()=>pm.expect(pm.response.json().rating).to.eql(10));",
+                  "pm.test(\"Response has item id\",()=>pm.expect(pm.response.json().item_id).to.be.a(\"number\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items/{{item_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "items",
+                "{{item_id}}"
+              ]
+            },
+            "description": "Удаление элемента."
+          },
+          "response": [
+            {
+              "name": "Delete item — пример ответа",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/items/{{item_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "items",
+                    "{{item_id}}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 204,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Item deleted\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204 or 200\",()=>pm.expect([200,204]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reference data",
+      "item": [
+        {
+          "name": "Get categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Get categories — пример ответа",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/categories",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "categories"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"categories\": [\n    {\n      \"category_id\": 1,\n      \"name\": \"Science Fiction\",\n      \"description\": \"Science fiction books and media\"\n    },\n    {\n      \"category_id\": 2,\n      \"name\": \"Cinema\",\n      \"description\": \"Films and releases\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Categories is an array\",()=>pm.expect(pm.response.json().categories).to.be.an(\"array\"));",
+                  "pm.test(\"Category has id and name\",()=>{const a=pm.response.json().categories;if(a.length)pm.expect(a[0]).to.have.property(\"category_id\");if(a.length)pm.expect(a[0]).to.have.property(\"name\");});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get collection types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/collection-types",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "collection-types"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Get collection types — пример ответа",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/collection-types",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection-types"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"collection_types\": [\n    {\n      \"collection_type_id\": 1,\n      \"name\": \"Books\"\n    },\n    {\n      \"collection_type_id\": 2,\n      \"name\": \"Vinyl\"\n    },\n    {\n      \"collection_type_id\": 3,\n      \"name\": \"Movies\"\n    },\n    {\n      \"collection_type_id\": 4,\n      \"name\": \"Games\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Collection types is an array\",()=>pm.expect(pm.response.json().collection_types).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get statuses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/statuses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "statuses"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Get statuses — пример ответа",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/statuses",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "statuses"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"statuses\": [\n    {\n      \"status_id\": 1,\n      \"code\": \"owned\",\n      \"name\": \"Owned\"\n    },\n    {\n      \"status_id\": 2,\n      \"code\": \"borrowed\",\n      \"name\": \"Borrowed\"\n    },\n    {\n      \"status_id\": 3,\n      \"code\": \"wanted\",\n      \"name\": \"Wanted\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Statuses is an array\",()=>pm.expect(pm.response.json().statuses).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wishlist",
+      "item": [
+        {
+          "name": "Get wishlist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wishlist",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wishlist"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Get wishlist — пример ответа",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/wishlist",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "wishlist"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"wishlist\": [\n    {\n      \"item_id\": 3,\n      \"priority\": \"high\",\n      \"added_at\": \"2026-12-01T10:00:00Z\",\n      \"note\": \"Buy if available\",\n      \"item\": {\n        \"title\": \"Foundation\",\n        \"author_publisher\": \"Isaac Asimov\"\n      }\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Wishlist is an array\",()=>pm.expect(pm.response.json().wishlist).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add item to wishlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item_id\": 3,\n  \"priority\": \"high\",\n  \"note\": \"Buy if available\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/wishlist",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wishlist"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Add item to wishlist — пример ответа",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/wishlist",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "wishlist"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"item_id\": 3,\n  \"priority\": \"high\",\n  \"added_at\": \"2026-12-08T10:20:00Z\",\n  \"note\": \"Buy if available\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\",()=>pm.response.to.have.status(201));",
+                  "pm.test(\"Wishlist item id matches request\",()=>pm.expect(pm.response.json().item_id).to.eql(3));",
+                  "pm.test(\"Priority is valid\",()=>pm.expect([\"low\",\"medium\",\"high\"]).to.include(pm.response.json().priority));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://YOUR-MOCK-ID.mock.pstmn.io",
+      "type": "string"
+    },
+    {
+      "key": "item_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "category_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "collection_type_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "status_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "wishlist_item_id",
+      "value": "3",
+      "type": "string"
+    }
+  ]
+}
