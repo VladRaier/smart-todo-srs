@@ -1,0 +1,15 @@
+@startuml Filter_By_Category_Sequence
+actor "Пользователь" as User
+participant "Интерфейс" as UI
+participant "Сервис коллекции" as Service
+database "SQLite" as DB
+User -> UI: Выбирает категорию
+UI -> Service: getItemsByCategory(category_id)
+activate Service
+Service -> DB: SELECT items.* FROM items JOIN item_categories USING(item_id) WHERE category_id = ?
+DB --> Service: Список подходящих объектов
+Service -> Service: Подготовить данные для отображения
+Service --> UI: items[]
+UI --> User: Показывает объекты выбранной категории
+deactivate Service
+@enduml

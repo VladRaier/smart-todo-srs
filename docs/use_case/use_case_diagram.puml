@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor "Пользователь" as User
+rectangle "Smart Collection" {
+ usecase "Просмотреть коллекцию" as View
+ usecase "Добавить объект" as Add
+ usecase "Редактировать объект" as Edit
+ usecase "Удалить объект" as Delete
+ usecase "Изменить статус объекта" as Status
+ usecase "Фильтровать по типу и категории" as Filter
+ usecase "Управлять списком желаемого" as Wishlist
+ usecase "Просмотреть карточку объекта" as Details
+ usecase "Проверить данные" as Validate
+ Add .> Validate : <<include>>
+ Edit .> Validate : <<include>>
+ View <.. Filter : <<extend>>
+ View <.. Details : <<extend>>
+}
+User -- View
+User -- Add
+User -- Edit
+User -- Delete
+User -- Status
+User -- Filter
+User -- Wishlist
+@enduml

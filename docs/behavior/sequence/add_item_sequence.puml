@@ -1,0 +1,21 @@
+@startuml Add_Item_Sequence
+actor "Пользователь" as User
+participant "Интерфейс" as UI
+participant "Сервис коллекции" as Service
+database "SQLite" as DB
+User -> UI: Открывает форму добавления
+User -> UI: Вводит данные объекта
+UI -> Service: addItem(itemData)
+activate Service
+Service -> Service: validateItemData(itemData)
+alt Данные корректны
+ Service -> DB: INSERT INTO items(...)
+ DB --> Service: item_id
+ Service --> UI: Объект создан
+ UI --> User: Показывает новый объект
+else Ошибка проверки
+ Service --> UI: Сообщение об ошибке
+ UI --> User: Показывает ошибку
+end
+deactivate Service
+@enduml
