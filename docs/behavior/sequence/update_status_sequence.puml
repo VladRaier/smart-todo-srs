@@ -1,0 +1,21 @@
+@startuml Update_Status_Sequence
+actor "Пользователь" as User
+participant "Интерфейс" as UI
+participant "Сервис коллекции" as Service
+database "SQLite" as DB
+User -> UI: Выбирает объект и новый статус
+UI -> Service: updateItemStatus(item_id, status_id)
+activate Service
+Service -> DB: Проверить status_id в statuses
+DB --> Service: Статус найден / не найден
+alt Статус существует
+ Service -> DB: UPDATE items SET status_id = ? WHERE item_id = ?
+ DB --> Service: Количество изменённых строк
+ Service --> UI: Успешное обновление
+ UI --> User: Отображает новый статус
+else Статус или объект не найден
+ Service --> UI: Ошибка обновления
+ UI --> User: Показывает сообщение
+end
+deactivate Service
+@enduml
