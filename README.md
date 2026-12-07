@@ -23,3 +23,8 @@
 `items`, `collection_types`, `statuses`, `categories`, `item_categories`, `wishlist`.
 
 Связь объектов с категориями — многие-ко-многим через `item_categories`. Подробное обоснование нормализации приведено в `database/normalization.md`.
+
+## Диаграмма и Wiki-документация
+
+- PNG-диаграмма: [docs/database/er_diagram.png](docs/database/er_diagram.png)
+- Страница проектной документации (готовый материал для GitHub Wiki): [docs/wiki/Database-Design.md](docs/wiki/Database-Design.md)
