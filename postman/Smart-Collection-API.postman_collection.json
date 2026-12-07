@@ -126,6 +126,30 @@
                 }
               ],
               "body": "{\n  \"item_id\": 2,\n  \"title\": \"Neuromancer\",\n  \"collection_type_id\": 1,\n  \"author_publisher\": \"William Gibson\",\n  \"release_year\": 1984,\n  \"condition\": \"good\",\n  \"rating\": 8,\n  \"status_id\": 1,\n  \"created_at\": \"2026-12-08T10:00:00Z\"\n}"
+            },
+            {
+              "name": "Error — validation failed",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/items",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "items"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Validation failed\",\n  \"code\": \"VALIDATION_ERROR\",\n  \"details\": {\n    \"title\": \"Title is required\"\n  }\n}"
             }
           ],
           "event": [
@@ -204,6 +228,31 @@
                 }
               ],
               "body": "{\n  \"item_id\": 1,\n  \"title\": \"Dune\",\n  \"collection_type_id\": 1,\n  \"author_publisher\": \"Frank Herbert\",\n  \"rating\": 10,\n  \"condition\": \"excellent\",\n  \"status_id\": 1,\n  \"updated_at\": \"2026-12-08T10:15:00Z\"\n}"
+            },
+            {
+              "name": "Error — item not found",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{base_url}}/items/{{item_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "items",
+                    "{{item_id}}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Item not found\",\n  \"code\": \"ITEM_NOT_FOUND\"\n}"
             }
           ],
           "event": [
@@ -263,6 +312,31 @@
                 }
               ],
               "body": "{\n  \"message\": \"Item deleted\"\n}"
+            },
+            {
+              "name": "Error — item not found",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{base_url}}/items/{{item_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "items",
+                    "{{item_id}}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Item not found\",\n  \"code\": \"ITEM_NOT_FOUND\"\n}"
             }
           ],
           "event": [
@@ -572,6 +646,30 @@
                 }
               ],
               "body": "{\n  \"item_id\": 3,\n  \"priority\": \"high\",\n  \"added_at\": \"2026-12-08T10:20:00Z\",\n  \"note\": \"Buy if available\"\n}"
+            },
+            {
+              "name": "Error — referenced item not found",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/wishlist",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "wishlist"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Referenced item not found\",\n  \"code\": \"ITEM_NOT_FOUND\"\n}"
             }
           ],
           "event": [
